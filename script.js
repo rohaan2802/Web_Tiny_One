@@ -45,9 +45,11 @@ document.addEventListener("keydown", (event) => {
     closeMenu(true);
 });
 // Keep the page behind the open menu from scrolling.
+// The open menu panel itself may still scroll.
 function blockBackgroundScroll(event) {
   if (!navigation.classList.contains("is-open")) return;
-  if (navigation.contains(event.target)) return;
+  const target = event.target;
+  if (target instanceof Element && target.closest(".site-header")) return;
   event.preventDefault();
 }
 document.addEventListener("wheel", blockBackgroundScroll, { passive: false });

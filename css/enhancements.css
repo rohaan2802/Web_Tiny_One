@@ -117,7 +117,16 @@ body {
   background: var(--tool-bg);
   color: var(--tool-ink);
   box-shadow: 0 4px 20px #0003;
-  font-size: 1.4rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  line-height: 0;
+}
+.back-to-top svg {
+  display: block;
+  width: 22px;
+  height: 22px;
 }
 .image-viewer {
   width: calc(100% - 2rem);

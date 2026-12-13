@@ -221,6 +221,9 @@ html.menu-open body {
   overflow: hidden;
   overscroll-behavior: none;
 }
+html.menu-open {
+  scrollbar-gutter: auto;
+}
 .menu-toggle {
   display: none;
   align-items: center;

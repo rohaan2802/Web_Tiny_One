@@ -1,0 +1,37 @@
+<!doctype html>
+<html><body style="margin:0">
+<div id="box"></div>
+<pre id="out" style="font:12px monospace"></pre>
+<script>
+const widths=[320,360,390];
+const out=document.getElementById("out");
+function run(w){
+  return new Promise(res=>{
+    const f=document.createElement("iframe");
+    f.style.cssText="width:"+w+"px;height:800px;border:0";
+    f.src="/index.html";
+    document.getElementById("box").appendChild(f);
+    f.onload=()=>setTimeout(()=>{
+      try{
+        const d=f.contentDocument, win=f.contentWindow;
+        const iw=win.innerWidth;
+        const rows=[];
+        d.querySelectorAll("body *").forEach(el=>{
+          const cs=win.getComputedStyle(el);
+          if(cs.display==="none"||cs.visibility==="hidden"||cs.position==="fixed") return;
+          const r=el.getBoundingClientRect();
+          if(r.width<1) return;
+          const over = Math.round(r.right-iw);
+          const hOver = el.scrollWidth - el.clientWidth;
+          if(over>1 || (hOver>1 && cs.overflowX!=="auto" && cs.overflowX!=="scroll")){
+            rows.push((el.tagName.toLowerCase()+(el.className&&typeof el.className==="string"?"."+el.className.trim().split(/\s+/).join("."):""))+" right+"+over+" ink+"+hOver+" w"+Math.round(r.width));
+          }
+        });
+        res(w+" docSW="+d.documentElement.scrollWidth+" vw="+iw+" :: "+(rows.slice(0,14).join(" | ")||"none"));
+      }catch(e){res(w+" ERR "+e.message)}
+      f.remove();
+    },900);
+  });
+}
+(async()=>{for(const w of widths){const line=await run(w); out.textContent+=line+"\n";}})();
+</script></body></html>
