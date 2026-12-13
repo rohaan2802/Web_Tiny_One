@@ -811,6 +811,18 @@ html[data-theme="dark"] {
 .footer-bottom a {
   text-decoration: none;
 }
+.footer-bottom > .brand,
+.footer-bottom nav a {
+  padding: 0.25rem 0.55rem;
+  border-radius: 8px;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+.footer-bottom > .brand:hover,
+.footer-bottom > .brand:focus-visible,
+.footer-bottom nav a:hover,
+.footer-bottom nav a:focus-visible {
+  transform: translateY(-2px);
+}
 .site-header nav a {
   padding: 0.55rem 0.8rem;
   border-radius: 10px;
