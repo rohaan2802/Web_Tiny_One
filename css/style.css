@@ -28,7 +28,7 @@
 }
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 1.5rem;
+  scroll-padding-top: calc(var(--header-h, 6rem) + 1rem);
 }
 body {
   margin: 0;
@@ -165,8 +165,23 @@ textarea::placeholder {
   align-items: center;
   justify-content: space-between;
   padding-block: 1.75rem;
+  position: sticky;
+  top: 0;
+  z-index: 9;
+}
+.site-header::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  z-index: -1;
+  background: color-mix(in srgb, var(--page-bg, #fff) 92%, transparent);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--line);
-  position: relative;
 }
 .brand {
   display: inline-flex;
@@ -200,6 +215,11 @@ textarea::placeholder {
 }
 .site-header nav a:hover {
   text-decoration: underline;
+}
+html.menu-open,
+html.menu-open body {
+  overflow: hidden;
+  overscroll-behavior: none;
 }
 .menu-toggle {
   display: none;

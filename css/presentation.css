@@ -149,7 +149,7 @@ h3 {
   left: 0;
   width: 100%;
   height: 3px;
-  z-index: 8;
+  z-index: 12;
   pointer-events: none;
 }
 .reading-progress span {
@@ -331,6 +331,45 @@ html[data-theme="dark"] {
 }
 html[data-theme="dark"] .hero h1 {
   color: #f2f3ef;
+}
+.site-header nav a {
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+@media (max-width: 960px) {
+  .js .site-header nav.is-open {
+    max-height: calc(100dvh - 6rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  html.menu-open .site-header {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    min-height: 100vh;
+    min-height: 100dvh;
+    align-content: flex-start;
+    padding-inline: clamp(1rem, 6vw, 3rem);
+    background: var(--page-bg, #0b100c);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  html.menu-open .site-header::before {
+    display: none;
+  }
+  html.menu-open .site-header nav.is-open {
+    flex: 1 1 100%;
+    max-height: none;
+    gap: 0;
+    overflow: visible;
+  }
+  html.menu-open .site-header nav a {
+    padding-block: 1.15rem;
+    border-bottom: 1px solid var(--line);
+    font-size: 1.25rem;
+  }
 }
 .feature {
   padding: 0.5rem 0;

@@ -2,16 +2,30 @@
 document.documentElement.classList.add("js");
 const toggle = document.querySelector(".menu-toggle");
 const navigation = document.querySelector("#navigation");
+const header = document.querySelector(".site-header");
+function syncHeaderHeight() {
+  document.documentElement.style.setProperty(
+    "--header-h",
+    header.offsetHeight + "px",
+  );
+}
 function closeMenu(restoreFocus = false) {
   toggle.setAttribute("aria-expanded", "false");
   navigation.classList.remove("is-open");
+  document.documentElement.classList.remove("menu-open");
+  syncHeaderHeight();
   if (restoreFocus) toggle.focus();
 }
 toggle.addEventListener("click", () => {
   const open = toggle.getAttribute("aria-expanded") !== "true";
   toggle.setAttribute("aria-expanded", String(open));
   navigation.classList.toggle("is-open", open);
+  document.documentElement.classList.toggle("menu-open", open);
+  syncHeaderHeight();
 });
+syncHeaderHeight();
+window.addEventListener("resize", syncHeaderHeight);
+window.addEventListener("load", syncHeaderHeight);
 navigation.addEventListener("click", (event) => {
   const link = event.target.closest("a");
   if (!link) return;
@@ -29,6 +43,16 @@ navigation.addEventListener("click", (event) => {
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && toggle.getAttribute("aria-expanded") === "true")
     closeMenu(true);
+});
+// Keep the page behind the open menu from scrolling.
+function blockBackgroundScroll(event) {
+  if (!navigation.classList.contains("is-open")) return;
+  if (navigation.contains(event.target)) return;
+  event.preventDefault();
+}
+document.addEventListener("wheel", blockBackgroundScroll, { passive: false });
+document.addEventListener("touchmove", blockBackgroundScroll, {
+  passive: false,
 });
 document.addEventListener("click", (event) => {
   if (!event.target.closest(".site-header")) closeMenu();
