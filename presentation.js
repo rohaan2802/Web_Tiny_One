@@ -82,4 +82,23 @@
   window.addEventListener("resize", scheduleUpdate);
   window.addEventListener("load", scheduleUpdate);
   updateReadingPosition();
+
+  // A small pointer-following glow makes the hero respond without moving content.
+  const hero = document.querySelector(".hero");
+  if (hero && matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    let glowFrame = 0;
+    hero.addEventListener("pointermove", (event) => {
+      if (motion.matches || glowFrame) return;
+      glowFrame = requestAnimationFrame(() => {
+        const rect = hero.getBoundingClientRect();
+        hero.style.setProperty("--hero-x", `${event.clientX - rect.left}px`);
+        hero.style.setProperty("--hero-y", `${event.clientY - rect.top}px`);
+        glowFrame = 0;
+      });
+    }, { passive: true });
+    hero.addEventListener("pointerleave", () => {
+      hero.style.removeProperty("--hero-x");
+      hero.style.removeProperty("--hero-y");
+    });
+  }
 })();
