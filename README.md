@@ -1,108 +1,43 @@
-# Tinyone · Responsive front-end study
+<div align="center">
 
-A polished recreation of the classic **Tinyone** one-page template by **Mohammad Rohaan**, rebuilt as an accessible, interactive, portfolio-ready front-end demonstration. The project keeps the original creative direction while adding theme switching, gallery tools, keyboard-friendly image viewing, motion controls, and documented verification.
+# Tinyone · Responsive Front-End Study
 
-## LIVE DEMO
+**A responsive Tinyone recreation with light and dark themes, a filterable gallery, a keyboard-friendly image viewer, and documented browser checks.**
 
-https://rohaan2802.github.io/Web_Tiny_One/
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-176958?style=for-the-badge&logo=githubpages&logoColor=white)](https://rohaan2802.github.io/Web_Tiny_One/)
+[![HTML5](https://img.shields.io/badge/HTML5-Semantic-E34F26?style=for-the-badge&logo=html5&logoColor=white)](index.html)
+[![CSS3](https://img.shields.io/badge/CSS3-Responsive-1572B6?style=for-the-badge&logo=css3&logoColor=white)](css/presentation.css)
+[![JavaScript](https://img.shields.io/badge/JavaScript-Interactive-F7DF1E?style=for-the-badge&logo=javascript&logoColor=000000)](presentation.js)
+[![Playwright](https://img.shields.io/badge/Playwright-Browser%20Checks-2EAD33?style=for-the-badge&logo=playwright&logoColor=white)](tests/responsive_check.py)
+[![Case Study](https://img.shields.io/badge/Docs-Case%20Study-545A9B?style=for-the-badge&logo=readthedocs&logoColor=white)](CASE_STUDY.md)
 
-Related docs: [CASE_STUDY.md](CASE_STUDY.md) · [RESPONSIVE_QA.md](RESPONSIVE_QA.md)
+</div>
 
 ---
 
-## Feature screenshots
+## Live Links
 
-Below are **15 desktop feature screenshots**. Each crop focuses on one capability (not full-page mobile frames).
+| What | Link |
+|------|------|
+| Live Demo | [https://rohaan2802.github.io/Web_Tiny_One/](https://rohaan2802.github.io/Web_Tiny_One/) |
+| Case Study | [https://github.com/rohaan2802/Web_Tiny_One/blob/main/CASE_STUDY.md](https://github.com/rohaan2802/Web_Tiny_One/blob/main/CASE_STUDY.md) |
+| Responsive QA | [https://github.com/rohaan2802/Web_Tiny_One/blob/main/RESPONSIVE_QA.md](https://github.com/rohaan2802/Web_Tiny_One/blob/main/RESPONSIVE_QA.md) |
 
-### 1. Hero landing
+---
 
-Full first viewport: brand header, eyebrow, headline, supporting copy, primary/secondary CTAs, and scroll cue.
+## Table of Contents
 
-![Hero landing](docs/screenshots/01-hero-landing.png)
-
-### 2. Navigation and theme toggle
-
-Main nav links (Features, Pricing, Our work, Contact, The build) plus the light/dark theme control.
-
-![Navigation and theme](docs/screenshots/02-navigation-theme.png)
-
-### 3. Features section
-
-Icon + copy cards explaining responsive layout, HTML5 foundations, creativity, and accessibility-minded structure.
-
-![Features section](docs/screenshots/03-features-section.png)
-
-### 4. Pricing plans
-
-Three illustrative plans with featured emphasis, pricing figures, plan bullets, and contact CTAs.
-
-![Pricing plans](docs/screenshots/04-pricing-plans.png)
-
-### 5. Work gallery
-
-Portfolio grid with category filters and project cards ready for image viewing.
-
-![Work gallery](docs/screenshots/05-work-gallery.png)
-
-### 6. Gallery filter (active)
-
-Clicking **Portraits** (or another category) updates `aria-pressed`, status text, and visible cards only.
-
-![Gallery filter active](docs/screenshots/06-gallery-filter-active.png)
-
-### 7. Accessible image viewer
-
-Opening a project preview launches a `<dialog>` image viewer with title, position, previous/next, and Escape/Close.
-
-![Image viewer](docs/screenshots/07-image-viewer.png)
-
-### 8. Team section
-
-Sample people cards with portrait, name, role, and short bio (illustrative template content).
-
-![Team section](docs/screenshots/08-team-section.png)
-
-### 9. Story and statistics
-
-Demonstration stats strip (products, hours, customers, ideas) under the story heading.
-
-![Story and stats](docs/screenshots/09-story-stats.png)
-
-### 10. Contact form
-
-Contact details beside a local demo form (name, email, message) with client-side validation feedback.
-
-![Contact form](docs/screenshots/10-contact-form.png)
-
-### 11. Project notes (The build)
-
-Portfolio-facing project narrative: scope, stack, interaction goals, and source links.
-
-![Project notes](docs/screenshots/11-project-notes.png)
-
-### 12. Native FAQ details
-
-Expandable `<details>` / `<summary>` FAQ for scope, testing, and how to run the project—no custom accordion library.
-
-![FAQ details](docs/screenshots/12-faq-details.png)
-
-### 13. Reading progress
-
-A thin top progress bar tracks scroll depth (shown here over the site header). A floating back-to-top control also appears after scrolling on the live page.
-
-![Reading progress](docs/screenshots/13-reading-progress.png)
-
-### 14. Light theme hero
-
-Same landing composition with the high-contrast light palette (saved preference restores on reload).
-
-![Light theme hero](docs/screenshots/14-light-theme-hero.png)
-
-### 15. Footer and newsletter
-
-Footer brand, nav, attribution, and newsletter demo field with local validation only.
-
-![Footer newsletter](docs/screenshots/15-footer-newsletter.png)
+1. [Live Links](#live-links)
+2. [Overview](#overview)
+3. [What's Inside](#whats-inside)
+4. [Features Explained in Depth](#features-explained-in-depth)
+5. [Tech Stack](#tech-stack)
+6. [Source Map](#source-map)
+7. [Run Locally](#run-locally)
+8. [Verification](#verification)
+9. [Screenshots](#screenshots)
+10. [Attribution and Scope](#attribution-and-scope)
+11. [Author](#author)
 
 ---
 
@@ -117,6 +52,18 @@ Tinyone is a **static** HTML/CSS/JavaScript site. There is no framework runtime 
 - Portfolio documentation that explains what was built and why
 
 Sample team, pricing, statistics, and testimonial copy is **illustrative**. Forms validate in the browser but do not send or store submissions.
+
+---
+
+## What's Inside
+
+| Part | Files | What they show |
+|------|-------|----------------|
+| Website | [index.html](index.html), [css/](css/), [enhancements.js](enhancements.js), [presentation.js](presentation.js) | The responsive page, themes, navigation, gallery, forms, and image viewer |
+| Assets | [img/](img/), [fonts/](fonts/), [Font Awesome](css/font-Awesome/) | Local imagery, typefaces, and interface icons |
+| Project notes | [CASE_STUDY.md](CASE_STUDY.md), [RESPONSIVE_QA.md](RESPONSIVE_QA.md) | Design decisions, browser checks, and stated limitations |
+| Visual evidence | [docs/screenshots/](docs/screenshots/) | 15 captures of actual page sections and interactions |
+| Browser check | [tests/responsive_check.py](tests/responsive_check.py) | Multi-width and theme regression checks |
 
 ---
 
@@ -262,7 +209,7 @@ python -m http.server 5500
 
 Open http://localhost:5500
 
-Any static host can serve the same files. For GitHub Pages, the live URL is listed under **LIVE DEMO** above.
+Any static host can serve the same files. The GitHub Pages URL is listed under **Live Links** above.
 
 ---
 
@@ -282,6 +229,102 @@ Optional local screenshot helper used for this README:
 ```sh
 node scripts/capture-feature-shots.mjs
 ```
+
+---
+
+## Screenshots
+
+Below are **15 desktop feature screenshots**. Each crop focuses on one capability (not full-page mobile frames).
+
+### 1. Hero landing
+
+Full first viewport: brand header, eyebrow, headline, supporting copy, primary/secondary CTAs, and scroll cue.
+
+![Hero landing](docs/screenshots/01-hero-landing.png)
+
+### 2. Navigation and theme toggle
+
+Main nav links (Features, Pricing, Our work, Contact, The build) plus the light/dark theme control.
+
+![Navigation and theme](docs/screenshots/02-navigation-theme.png)
+
+### 3. Features section
+
+Icon + copy cards explaining responsive layout, HTML5 foundations, creativity, and accessibility-minded structure.
+
+![Features section](docs/screenshots/03-features-section.png)
+
+### 4. Pricing plans
+
+Three illustrative plans with featured emphasis, pricing figures, plan bullets, and contact CTAs.
+
+![Pricing plans](docs/screenshots/04-pricing-plans.png)
+
+### 5. Work gallery
+
+Portfolio grid with category filters and project cards ready for image viewing.
+
+![Work gallery](docs/screenshots/05-work-gallery.png)
+
+### 6. Gallery filter (active)
+
+Clicking **Portraits** (or another category) updates `aria-pressed`, status text, and visible cards only.
+
+![Gallery filter active](docs/screenshots/06-gallery-filter-active.png)
+
+### 7. Accessible image viewer
+
+Opening a project preview launches a `<dialog>` image viewer with title, position, previous/next, and Escape/Close.
+
+![Image viewer](docs/screenshots/07-image-viewer.png)
+
+### 8. Team section
+
+Sample people cards with portrait, name, role, and short bio (illustrative template content).
+
+![Team section](docs/screenshots/08-team-section.png)
+
+### 9. Story and statistics
+
+Demonstration stats strip (products, hours, customers, ideas) under the story heading.
+
+![Story and stats](docs/screenshots/09-story-stats.png)
+
+### 10. Contact form
+
+Contact details beside a local demo form (name, email, message) with client-side validation feedback.
+
+![Contact form](docs/screenshots/10-contact-form.png)
+
+### 11. Project notes (The build)
+
+Portfolio-facing project narrative: scope, stack, interaction goals, and source links.
+
+![Project notes](docs/screenshots/11-project-notes.png)
+
+### 12. Native FAQ details
+
+Expandable `<details>` / `<summary>` FAQ for scope, testing, and how to run the project—no custom accordion library.
+
+![FAQ details](docs/screenshots/12-faq-details.png)
+
+### 13. Reading progress
+
+A thin top progress bar tracks scroll depth (shown here over the site header). A floating back-to-top control also appears after scrolling on the live page.
+
+![Reading progress](docs/screenshots/13-reading-progress.png)
+
+### 14. Light theme hero
+
+Same landing composition with the high-contrast light palette (saved preference restores on reload).
+
+![Light theme hero](docs/screenshots/14-light-theme-hero.png)
+
+### 15. Footer and newsletter
+
+Footer brand, nav, attribution, and newsletter demo field with local validation only.
+
+![Footer newsletter](docs/screenshots/15-footer-newsletter.png)
 
 ---
 
